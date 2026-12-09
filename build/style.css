@@ -42,6 +42,10 @@ div.background {
 	padding: 20px;
 }
 
+hr {
+	color: #29366f;
+}
+
 h1 {
 	color: #b13e53;
 	font-weight: 800;
@@ -78,7 +82,7 @@ h6 {
 
 	font-family: 'JetBrains Mono';
 	font-weight: 500;
-	font-size: 12pt;
+	font-size: 10pt;
 	text-align: center;
 
 	letter-spacing: 0%;
@@ -110,6 +114,10 @@ p, ul, ol {
 	
 	padding-left: 30pt;
 	padding-right: 30pt;
+}
+
+p {
+	text-align: justify;
 }
 
 ul, ol {

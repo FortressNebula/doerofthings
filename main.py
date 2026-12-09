@@ -18,10 +18,17 @@ def parse_post(post, posts_path="posts"):
     TITLE = post_raw_lines[0].lstrip('#').lstrip()
     SUBTITLE = post_raw_lines[1]
     DATE = post_raw_lines[2]
+    VISIBILITY = post_raw_lines[3]
 
-    BODY = markdown.markdown('\n'.join(post_raw_lines[3:]), extensions=[DashAdderExtension()])
+    BODY = markdown.markdown('\n'.join(post_raw_lines[4:]), extensions=[
+        DashAdderExtension(), 
+        "footnotes"],
+        extension_configs={"footnotes": {
+            "BACKLINK_TEXT": "<<"
+        }
+    })
 
-    return (post.split('.')[0], TITLE, SUBTITLE, DATE, BODY)
+    return (VISIBILITY == "PUBLIC", (post.split('.')[0], TITLE, SUBTITLE, DATE, BODY))
 
 
 def stylised_title(title:str):
@@ -112,7 +119,8 @@ def run():
     paths = collect_paths('.md')
     post_index = ""
     for p in paths:
-        data = parse_post(p)
+        is_public, data = parse_post(p)
+        if not is_public: continue
         create_post_file(data)
         post_index += create_post_index_element(data)
         move_post_images(data[0])
