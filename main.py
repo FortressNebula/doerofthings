@@ -117,10 +117,17 @@ def run():
             return
 
     paths = collect_paths('.md')
+    ordered_post_data = []
     post_index = ""
     for p in paths:
         is_public, data = parse_post(p)
         if not is_public: continue
+
+        ordered_post_data.append(data)
+
+    ordered_post_data.sort(key=lambda data : data[3], reverse=True)
+
+    for data in ordered_post_data:    
         create_post_file(data)
         post_index += create_post_index_element(data)
         move_post_images(data[0])
